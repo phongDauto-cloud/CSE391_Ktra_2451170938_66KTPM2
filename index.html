@@ -8,10 +8,8 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #f0f2f5; font-family: 'Segoe UI', sans-serif; font-size: 14px; }
 
-    /* Layout */
     .wrap { max-width: 720px; margin: 40px auto; padding: 0 16px; }
 
-    /* Card */
     .card {
       background: #fff;
       border-radius: 12px;
@@ -20,7 +18,6 @@
       margin-bottom: 16px;
     }
 
-    /* Header row */
     .card-header-row {
       display: flex;
       justify-content: space-between;
@@ -29,7 +26,6 @@
     }
     .card-header-row h2 { font-size: 1.75rem; font-weight: 800; }
 
-    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 7px 18px; border: none; border-radius: 8px;
@@ -45,7 +41,6 @@
     }
     .btn-close:hover { color: #333; }
 
-    /* Task rows */
     .task-row {
       display: flex; align-items: center;
       border-top: 1px solid #f0f0f0;
@@ -59,30 +54,25 @@
     .task-label { font-size: .7rem; color: #aaa; margin-bottom: 2px; }
     .task-name  { font-size: .93rem; font-weight: 500; }
 
-    /* Priority colors */
     .pri-High   { color: #e63946; font-weight: 700; font-size: .85rem; }
     .pri-Medium { color: #f4a261; font-weight: 700; font-size: .85rem; }
     .pri-Low    { color: #2a9d8f; font-weight: 700; font-size: .85rem; }
 
-    /* Status badge */
     .status-badge {
       display: inline-block; padding: 3px 12px;
       border: 1px solid #ddd; border-radius: 20px;
       background: #f8f9fa; color: #555; font-size: .77rem; white-space: nowrap;
     }
 
-    /* Circle button */
     .circle-btn {
       width: 28px; height: 28px; border-radius: 50%;
       border: 2px solid #ccc; background: transparent; cursor: pointer; flex-shrink: 0;
     }
     .circle-btn:hover { border-color: #888; }
 
-    /* Icon buttons */
     .icon-edit  { color: #555; font-size: 1rem; }
     .icon-del   { color: #e63946; font-size: 1rem; }
 
-    /* Add panel */
     .form-label { display: block; font-size: .82rem; font-weight: 600; color: #333; margin-bottom: 5px; }
     .form-control {
       width: 100%; padding: 8px 12px; font-size: .88rem;
@@ -92,7 +82,6 @@
     .mb-3 { margin-bottom: 16px; }
     .mt-4 { margin-top: 20px; }
 
-    /* Priority buttons */
     .priority-btn {
       padding: 5px 14px; border: 1px solid #ccc; border-radius: 6px;
       background: #fff; font-size: .82rem; font-weight: 600; cursor: pointer; color: #555; transition: all .15s;
@@ -101,22 +90,18 @@
     .priority-btn.active-Medium { background: #f4a261; color: #fff; border-color: #f4a261; }
     .priority-btn.active-Low    { background: #2a9d8f; color: #fff; border-color: #2a9d8f; }
 
-    /* Flex helpers */
     .d-flex  { display: flex; }
     .gap-2   { gap: 8px; }
     .justify-end { justify-content: flex-end; }
 
-    /* Error */
-    .error-msg { display: none; color: #e63946; font-size: .78rem; margin-top: 4px; }
+    .error-msg { display: none; color: #e92334; font-size: .78rem; margin-top: 4px; }
 
-    /* Icons via Unicode / text fallback */
     .icon::before { font-style: normal; }
   </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- Task List Card -->
   <div class="card">
     <div class="card-header-row">
       <h2>Task List</h2>
@@ -127,19 +112,18 @@
     <div id="taskList"></div>
   </div>
 
-  <!-- Add Task Panel -->
   <div class="card" id="addPanel" style="display:none">
     <div class="card-header-row" style="margin-bottom:16px">
       <strong>Add Task</strong>
       <button class="btn-close" onclick="toggleAddPanel()">&#10005;</button>
     </div>
-
+//can't be blank
     <div class="mb-3">
       <label class="form-label">Task</label>
       <input id="taskInput" type="text" class="form-control"
              placeholder="Type your task here..." maxlength="100" />
       <div id="taskError" class="error-msg">
-        Task name cannot be empty and must not exceed 100 characters.
+        Task name can't be blank and czn't go over 100 .
       </div>
     </div>
 
