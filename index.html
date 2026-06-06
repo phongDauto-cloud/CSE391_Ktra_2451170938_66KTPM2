@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task List</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background-color: #f0f2f5; }
+    .priority-high   { color: #e63946; }
+    .priority-medium { color: #f4a261; }
+    .priority-low    { color: #2a9d8f; }
+    .circle-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%; border: 2px solid #ccc;
+      background: transparent; cursor: pointer;
+    }
+    .priority-btn.active-high   { background: #e63946; color: #fff; border-color: #e63946; }
+    .priority-btn.active-medium { background: #f4a261; color: #fff; border-color: #f4a261; }
+    .priority-btn.active-low    { background: #2a9d8f; color: #fff; border-color: #2a9d8f; }
+  </style>
+</head>
+<body>
+
+<div class="card shadow-sm rounded-3 mx-auto mt-5 p-4" style="max-width:720px">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold mb-0">Task List</h2>
+    <button class="btn btn-dark btn-sm px-3" onclick="toggleAddPanel()">
+      <i class="bi bi-plus"></i> Add Task
+    </button>
+  </div>
+  <div id="taskList"></div>
+</div>
+
+<div id="addPanel" class="card shadow-sm rounded-3 mx-auto mt-3 p-4 d-none" style="max-width:720px">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="fw-bold mb-0">Add Task</h6>
+    <button class="btn-close" onclick="toggleAddPanel()"></button>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold small">Task</label>
+    <input id="taskInput" type="text" class="form-control form-control-sm"
+           placeholder="Type your task here..." maxlength="100" />
+    <div id="taskError" class="invalid-feedback d-none">
+      Task name cannot be empty and must not exceed 100 characters.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold small">Priority</label>
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm border priority-btn active-high"  id="btn-High"   onclick="selectPriority('High')">High</button>
+      <button class="btn btn-sm border priority-btn"              id="btn-Medium" onclick="selectPriority('Medium')">Medium</button>
+      <button class="btn btn-sm border priority-btn"              id="btn-Low"    onclick="selectPriority('Low')">Low</button>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end">
+    <button class="btn btn-dark btn-sm px-4" onclick="addTask()">Add</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  let tasks = [], selectedPriority = 'High';
+
+  async function loadData() {
+    const res = await fetch('data.json');
+    const data = await res.json();
+    tasks = data.tasks;
+    renderTasks();
+  }
+
+  function renderTasks() {
+    const pcMap = { High: 'priority-high', Medium: 'priority-medium', Low: 'priority-low' };
+    document.getElementById('taskList').innerHTML = tasks.map(t => `
+      <div class="row g-0 align-items-center border-top py-3">
+        <div class="col-4">
+          <div class="text-muted" style="font-size:.72rem">Task</div>
+          <div class="fw-medium small">${t.name}</div>
+        </div>
+        <div class="col-3">
+          <div class="text-muted" style="font-size:.72rem">Priority</div>
+          <div class="fw-bold small ${pcMap[t.priority]}">${t.priority}</div>
+        </div>
+        <div class="col-3">
+          <span class="badge bg-light text-secondary border">${t.status}</span>
+        </div>
+        <div class="col-2 d-flex justify-content-end align-items-center gap-2">
+          <button class="circle-btn"></button>
+          <button class="btn btn-sm btn-link text-secondary p-0"><i class="bi bi-pencil-square"></i></button>
+          <button class="btn btn-sm btn-link text-danger p-0" onclick="deleteTask(${t.id})"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>`).join('');
+  }
+
+  function toggleAddPanel() {
+    const p = document.getElementById('addPanel');
+    p.classList.toggle('d-none');
+    document.getElementById('taskInput').value = '';
+    document.getElementById('taskError').classList.add('d-none');
+    selectPriority('High');
+  }
+
+  function selectPriority(p) {
+    selectedPriority = p;
+    ['High','Medium','Low'].forEach(v => {
+      const btn = document.getElementById('btn-' + v);
+      btn.className = 'btn btn-sm border priority-btn';
+      if (v === p) btn.classList.add('active-' + v.toLowerCase());
+    });
+  }
+
+  function addTask() {
+    const input = document.getElementById('taskInput');
+    const err = document.getElementById('taskError');
+    const val = input.value.trim();
+    if (!val || val.length > 100) { err.classList.remove('d-none'); return; }
+    err.classList.add('d-none');
+    tasks.push({ id: Date.now(), name: val, priority: selectedPriority, status: 'To Do' });
+    renderTasks();
+    toggleAddPanel();
+  }
+
+  function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
+    renderTasks();
+  }
+
+  loadData();
+</script>
+</body>
+</html>
